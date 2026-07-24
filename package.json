@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "dev:cli": "tsx src/index.ts",
@@ -12,6 +11,7 @@
     "start": "node dist/server.js"
   },
   "dependencies": {
+    "@agentwatch-beta/sdk": "^0.1.0",
     "@fastify/cors": "^11.3.0",
     "dotenv": "^16.6.1",
     "fastify": "^5.10.0",

@@ -6,6 +6,7 @@ import {
   getSubscriptionStatus,
   type ToolResult,
 } from "./tools.js";
+import {watch} from "@agentwatch-beta/sdk"
 
 const groqApiKey = process.env.GROQ_API_KEY;
 
@@ -271,7 +272,7 @@ function executeTool(
   }
 }
 
-export async function runSupportAgent(
+export async function executeSupportAgent (
   userInput: string,
 ): Promise<AgentExecution> {
   const startedAt = Date.now();
@@ -452,4 +453,30 @@ export async function runSupportAgent(
           : "Unknown agent execution error",
     };
   }
+
 }
+// 
+const agentWatchApiKey = process.env.AGENTWATCH_API_KEY;
+const agentWatchAgentId = process.env.AGENTWATCH_AGENT_ID;
+
+if (!agentWatchApiKey) {
+  throw new Error(
+    "AGENTWATCH_API_KEY is missing from the environment",
+  );
+}
+
+if (!agentWatchAgentId) {
+  throw new Error(
+    "AGENTWATCH_AGENT_ID is missing from the environment",
+  );
+}
+
+export const runSupportAgent = watch(
+  executeSupportAgent,
+  {
+    apiKey: agentWatchApiKey,
+    agentId: agentWatchAgentId,
+  },
+);
+
+// runSupportAgent();

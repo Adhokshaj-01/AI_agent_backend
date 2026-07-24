@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@agentwatch-beta/sdk':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@fastify/cors':
         specifier: ^11.3.0
         version: 11.3.0
@@ -35,6 +38,10 @@ importers:
         version: 5.9.3
 
 packages:
+
+  '@agentwatch-beta/sdk@0.1.0':
+    resolution: {integrity: sha512-fSHQcJUPGp84aYLw/5Rk6ojY+xpT+EGo6hEDEtBWkohoUaEasNG1UD4NbH8LY+A/Bp9pk4w+HFcVw34CeXEqEw==}
+    engines: {node: '>=18.0.0'}
 
   '@esbuild/aix-ppc64@0.28.1':
     resolution: {integrity: sha512-Svl7tq8k/08+p6CXPpRjQ1fKX+1odH/BQbb48fV6fj3CWHhsoIOoY87w1oHXm0qEpkIK3ZfVgp0hed3XBXzXMQ==}
@@ -544,6 +551,8 @@ packages:
     resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
 
 snapshots:
+
+  '@agentwatch-beta/sdk@0.1.0': {}
 
   '@esbuild/aix-ppc64@0.28.1':
     optional: true
